@@ -9215,7 +9215,7 @@
     "121092": "PE",
     "121093": "EX"
    },
-   "lidoEm": "2026-11-30T10:00:46.000Z",
+   "lidoEm": "2026-12-01T09:58:49.000Z",
    "raiz": 121088
   },
   "construflowProjeto": 10348,
@@ -9344,28 +9344,28 @@
    "fim": "2026-11-30",
    "geradoEm": "2026-10-19"
   },
-  "sincronizadoEm": "2026-11-30T10:00:46.000Z",
-  "ultimaSync": "2026-11-30T10:00:46.000Z",
+  "sincronizadoEm": "2026-12-01T09:58:49.000Z",
+  "ultimaSync": "2026-12-01T09:58:49.000Z",
   "ultimaSyncResumo": {
-   "alterados": 3,
-   "analisados": 1,
+   "alterados": 0,
+   "analisados": 0,
    "analisePendente": 0,
    "chaveAlterados": 0,
-   "comentarios": 1,
+   "comentarios": 0,
    "comentariosInternos": 0,
    "novos": 0,
    "origem": "agendada",
    "prazosMeta": [],
-   "resumoSemanal": true,
+   "resumoSemanal": false,
    "reunioes": [],
-   "statusAtualizados": 1,
+   "statusAtualizados": 0,
    "statusFalhas": [],
    "vinculosAtualizados": 0
   },
   "vinculosReleituraEm": "2026-11-30T10:00:46.000Z",
-  "vinculosVerificadosEm": "2026-11-30T10:00:46.000Z"
+  "vinculosVerificadosEm": "2026-12-01T09:58:49.000Z"
  },
- "geradoEm": "2026-11-30T10:28:43+00:00",
+ "geradoEm": "2026-12-01T10:28:52+00:00",
  "plano_historico": {
   "2026-10-28": {
    "arquivo": "DUAR - Cronograma - R00.pdf",
