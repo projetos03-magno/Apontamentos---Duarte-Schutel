@@ -9215,7 +9215,7 @@
     "121092": "PE",
     "121093": "EX"
    },
-   "lidoEm": "2026-12-03T09:59:13.000Z",
+   "lidoEm": "2026-12-04T09:58:57.000Z",
    "raiz": 121088
   },
   "construflowProjeto": 10348,
@@ -9344,8 +9344,8 @@
    "fim": "2026-11-30",
    "geradoEm": "2026-10-19"
   },
-  "sincronizadoEm": "2026-12-03T09:59:13.000Z",
-  "ultimaSync": "2026-12-03T09:59:13.000Z",
+  "sincronizadoEm": "2026-12-04T09:58:57.000Z",
+  "ultimaSync": "2026-12-04T09:58:57.000Z",
   "ultimaSyncResumo": {
    "alterados": 0,
    "analisados": 0,
@@ -9363,9 +9363,9 @@
    "vinculosAtualizados": 0
   },
   "vinculosReleituraEm": "2026-11-30T10:00:46.000Z",
-  "vinculosVerificadosEm": "2026-12-03T09:59:13.000Z"
+  "vinculosVerificadosEm": "2026-12-04T09:58:57.000Z"
  },
- "geradoEm": "2026-12-03T10:28:47+00:00",
+ "geradoEm": "2026-12-04T10:28:30+00:00",
  "plano_historico": {
   "2026-10-28": {
    "arquivo": "DUAR - Cronograma - R00.pdf",
