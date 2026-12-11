@@ -531,7 +531,7 @@
     "11/11 ARQ informou que aguarda o retorno da viabilidade de GN"
    ],
    "respondidas": {},
-   "sincronizadoEm": "2026-11-16T18:26:48.912Z",
+   "sincronizadoEm": "2026-12-10T15:16:37.832Z",
    "status": "aberto",
    "statusAuto": [
     {
@@ -657,7 +657,7 @@
     "11/11 ARQ informou estudo das áreas comuns em andamento e pediu pauta sobre o local do aquecedor nos aptos"
    ],
    "respondidas": {},
-   "sincronizadoEm": "2026-11-16T18:26:48.912Z",
+   "sincronizadoEm": "2026-12-10T15:16:37.832Z",
    "status": "aberto",
    "statusAuto": [
     {
@@ -1240,7 +1240,7 @@
     "06/10 Definidas as posições das ventilações permanentes"
    ],
    "respondidas": {},
-   "sincronizadoEm": "2026-11-18T10:01:51.000Z",
+   "sincronizadoEm": "2026-12-10T15:16:37.832Z",
    "status": "aberto",
    "titulo": "VENTILAÇÃO PERMANENTE",
    "ultimoComentario": "2026-10-06"
@@ -1629,7 +1629,7 @@
    ],
    "realizadas": [],
    "respondidas": {},
-   "sincronizadoEm": "2026-11-16T18:26:48.912Z",
+   "sincronizadoEm": "2026-12-10T15:16:37.832Z",
    "status": "aberto",
    "titulo": "COMPARTIMENTAÇÃO VERTICAL",
    "ultimoComentario": "2026-10-06"
@@ -1967,7 +1967,7 @@
     "11/11 ARQ iniciou revisão completa da escada"
    ],
    "respondidas": {},
-   "sincronizadoEm": "2026-11-30T10:00:31.000Z",
+   "sincronizadoEm": "2026-12-10T15:16:37.832Z",
    "status": "aberto",
    "statusAuto": [
     {
@@ -2096,7 +2096,7 @@
    ],
    "realizadas": [],
    "respondidas": {},
-   "sincronizadoEm": "2026-11-18T10:01:51.000Z",
+   "sincronizadoEm": "2026-12-10T15:16:37.831Z",
    "status": "aberto",
    "titulo": "GERADOR - DEFINIÇÃO CARGAS E ESPAÇO",
    "ultimoComentario": "2026-10-06"
@@ -3151,7 +3151,7 @@
     "02/10 MAG definiu SDAI da loja pela opção 02 e eletroduto flexível embutido / rígido aparente"
    ],
    "respondidas": {},
-   "sincronizadoEm": "2026-11-25T09:58:57.000Z",
+   "sincronizadoEm": "2026-12-10T15:16:37.832Z",
    "status": "aberto",
    "titulo": "ALARME E DETECÇÃO DE INCÊNDIO",
    "ultimoComentario": "2026-10-02"
@@ -3336,7 +3336,7 @@
     "06/10 Definidos os materiais e caminhamentos dos eletrodutos"
    ],
    "respondidas": {},
-   "sincronizadoEm": "2026-11-16T18:26:48.912Z",
+   "sincronizadoEm": "2026-12-10T15:16:37.831Z",
    "status": "aberto",
    "titulo": "CLASSIFICAÇÃO DOS ELETRODUTOS QUANTO À ROTA DE FUGA",
    "ultimoComentario": "2026-10-06"
@@ -3601,7 +3601,7 @@
     "06/10 Validado atendimento de todas as vagas com gerenciador de demanda"
    ],
    "respondidas": {},
-   "sincronizadoEm": "2026-11-16T18:26:48.912Z",
+   "sincronizadoEm": "2026-12-10T15:16:37.831Z",
    "status": "aberto",
    "titulo": "TOMADAS DE VEÍCULOS ELÉTRICOS",
    "ultimoComentario": "2026-10-06"
@@ -3872,7 +3872,7 @@
     "03/11 MAG orientou aguardar a definição final das áreas comuns pela ARQ antes de um novo lançamento dos quadros de elétrica e VDI"
    ],
    "respondidas": {},
-   "sincronizadoEm": "2026-11-25T09:58:57.000Z",
+   "sincronizadoEm": "2026-12-10T15:16:37.832Z",
    "status": "aberto",
    "titulo": "DEFINIÇÃO DA POSIÇÃO DOS QUADROS DE DISTRIBUIÇÃO ELÉTRICA E VDI DAS ÁREAS COMUNS",
    "ultimoComentario": "2026-11-03"
@@ -4390,7 +4390,7 @@
     "07/10 MAG informou que o projeto topográfico já tem a localização do poste"
    ],
    "respondidas": {},
-   "sincronizadoEm": "2026-11-16T18:26:48.912Z",
+   "sincronizadoEm": "2026-12-10T15:16:37.831Z",
    "status": "aberto",
    "titulo": "PONTO DE CONEXÃO COM A REDE DA CONCESSIONÁRIA",
    "ultimoComentario": "2026-10-07"
@@ -4873,12 +4873,12 @@
      "url": "https://storage.googleapis.com/bimweb-v2-files/bimweb/projectId_10564/issues_files/814d3748-1397-4862-8547-010e9766fb32.png"
     },
     {
-     "legenda": "Proposta do local da Subestação",
+     "legenda": "Proposta do local da Subestação - Vista Isométrica",
      "titulo": "FIGURA 02",
      "url": "https://storage.googleapis.com/bimweb-v2-files/bimweb/projectId_10564/issues_files/91c053d5-c6f5-485f-9c7a-4d135e260f2a.png"
     },
     {
-     "legenda": "Proposta do local da Subestação - Vista Isométrica",
+     "legenda": "",
      "titulo": "FIGURA 03",
      "url": "https://storage.googleapis.com/bimweb-v2-files/bimweb/projectId_10564/issues_files/daa8c507-a647-4b40-8924-66d537b82089.png"
     }
@@ -4973,7 +4973,7 @@
     "06/10 Validada circulação interna de 1,30 m"
    ],
    "respondidas": {},
-   "sincronizadoEm": "2026-11-19T09:59:13.000Z",
+   "sincronizadoEm": "2026-12-10T15:16:37.831Z",
    "status": "aberto",
    "titulo": "SUBESTAÇÃO (SE)",
    "ultimoComentario": "2026-10-06"
@@ -5275,7 +5275,7 @@
     "09/10 MAG aprovou os materiais das tubulações de gás e SHP; caminhamento aguarda nova localização da ERPM"
    ],
    "respondidas": {},
-   "sincronizadoEm": "2026-11-16T18:26:48.912Z",
+   "sincronizadoEm": "2026-12-10T15:16:37.832Z",
    "status": "aberto",
    "titulo": "ESPECIFICAÇÃO DA TUBULAÇÃO DE GÁS E SHP",
    "ultimoComentario": "2026-10-09"
@@ -5855,7 +5855,7 @@
     "06/10 Validado com a Magno o registro de corte próximo à entrada, se a ERPM ficar no SS1"
    ],
    "respondidas": {},
-   "sincronizadoEm": "2026-11-25T09:58:57.000Z",
+   "sincronizadoEm": "2026-12-10T15:16:37.832Z",
    "status": "aberto",
    "titulo": "REGISTRO DE CORTE GERAL DE GÁS",
    "ultimoComentario": "2026-10-06"
@@ -6034,7 +6034,7 @@
     "22/09 Magno decidiu solicitar viabilidade de GN"
    ],
    "respondidas": {},
-   "sincronizadoEm": "2026-11-18T10:01:51.000Z",
+   "sincronizadoEm": "2026-12-10T15:16:37.832Z",
    "status": "aberto",
    "titulo": "VIABILIDADE DE GÁS NATURAL (GN) E ERPM",
    "ultimoComentario": "2026-10-01"
@@ -6414,7 +6414,7 @@
     "17/11 ARQ questionou a fixação da antena na parede e a interferência com o logo da Magno"
    ],
    "respondidas": {},
-   "sincronizadoEm": "2026-11-18T10:01:51.000Z",
+   "sincronizadoEm": "2026-12-10T15:16:37.831Z",
    "status": "aberto",
    "titulo": "ANTENAS VIA SATÉLITE NA COBERTURA",
    "ultimoComentario": "2026-11-17"
@@ -6591,7 +6591,7 @@
     "01/10 Alinhada a retirada do elevador de emergência dos subsolos"
    ],
    "respondidas": {},
-   "sincronizadoEm": "2026-11-18T10:01:51.000Z",
+   "sincronizadoEm": "2026-12-10T15:16:37.832Z",
    "status": "aberto",
    "titulo": "ELEVADOR DE EMERGÊNCIA",
    "ultimoComentario": "2026-11-17"
@@ -6812,7 +6812,7 @@
     "30/09 ARQ pediu o mesmo critério nas unidades 03, 05 e 06, com quadros na divisa do apto, e sugeriu a unidade 04 na circulação dos quartos (revisado em 17/11)"
    ],
    "respondidas": {},
-   "sincronizadoEm": "2026-11-18T10:01:51.000Z",
+   "sincronizadoEm": "2026-12-10T15:16:37.831Z",
    "status": "aberto",
    "statusAuto": [
     {
@@ -7915,7 +7915,7 @@
    ],
    "realizadas": [],
    "respondidas": {},
-   "sincronizadoEm": "2026-11-16T18:26:48.912Z",
+   "sincronizadoEm": "2026-12-10T15:16:37.831Z",
    "status": "aberto",
    "titulo": "DEMANDA DE ENERGIA ELÉTRICA",
    "ultimoComentario": "2026-10-06"
@@ -8638,7 +8638,7 @@
    ],
    "realizadas": [],
    "respondidas": {},
-   "sincronizadoEm": "2026-11-18T10:01:51.000Z",
+   "sincronizadoEm": "2026-12-10T15:16:37.832Z",
    "status": "aberto",
    "titulo": "COMPARTIMENTAÇÃO HORIZONTAL OU DE ÁREAS",
    "ultimoComentario": "2026-11-16"
@@ -8737,7 +8737,7 @@
     "17/11 ARQ definiu as paredes da escada em bloco cerâmico de 14 cm + reboco nas duas faces (TRRF 2 h)"
    ],
    "respondidas": {},
-   "sincronizadoEm": "2026-11-18T10:01:51.000Z",
+   "sincronizadoEm": "2026-12-10T15:16:37.832Z",
    "status": "aberto",
    "titulo": "VEDAÇÃO DA ESCADA",
    "ultimoComentario": "2026-11-17"
@@ -8817,7 +8817,7 @@
     "01/10 MAG definiu captação em barra chata de alumínio, descidas embutidas com rebar e aterramento pela fundação"
    ],
    "respondidas": {},
-   "sincronizadoEm": "2026-11-16T18:26:48.912Z",
+   "sincronizadoEm": "2026-12-10T15:16:37.830Z",
    "status": "aberto",
    "statusAuto": [
     {
@@ -9199,7 +9199,7 @@
    ],
    "realizadas": [],
    "respondidas": {},
-   "sincronizadoEm": "2026-11-18T10:01:51.000Z",
+   "sincronizadoEm": "2026-12-10T15:16:37.832Z",
    "status": "aberto",
    "titulo": "CONTROLE MATERIAIS DE ACABAMENTO E REVESTIMENTO",
    "ultimoComentario": "2026-09-14"
@@ -9215,7 +9215,7 @@
     "121092": "PE",
     "121093": "EX"
    },
-   "lidoEm": "2026-12-10T09:58:10.000Z",
+   "lidoEm": "2026-12-11T09:58:21.000Z",
    "raiz": 121088
   },
   "construflowProjeto": 10348,
@@ -9344,8 +9344,8 @@
    "fim": "2026-11-30",
    "geradoEm": "2026-10-19"
   },
-  "sincronizadoEm": "2026-12-10T09:58:10.000Z",
-  "ultimaSync": "2026-12-10T09:58:10.000Z",
+  "sincronizadoEm": "2026-12-11T09:58:21.000Z",
+  "ultimaSync": "2026-12-11T09:58:21.000Z",
   "ultimaSyncResumo": {
    "alterados": 0,
    "analisados": 0,
@@ -9363,9 +9363,9 @@
    "vinculosAtualizados": 0
   },
   "vinculosReleituraEm": "2026-12-07T09:59:11.000Z",
-  "vinculosVerificadosEm": "2026-12-10T09:58:10.000Z"
+  "vinculosVerificadosEm": "2026-12-11T09:58:21.000Z"
  },
- "geradoEm": "2026-12-10T10:28:29+00:00",
+ "geradoEm": "2026-12-11T10:28:33+00:00",
  "plano_historico": {
   "2026-10-28": {
    "arquivo": "DUAR - Cronograma - R00.pdf",
