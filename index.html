@@ -1107,7 +1107,7 @@ var STL = {aberto:"Ativo",resolvido:"Resolvido",reprovado:"Reprovado"};
 var S = {
   aps: [], cfg: null, loaded: false, dbOk: null,
   view: null, myDiscs: [], lastVisit: null, isAdmin: false, uid: null,
-  f: {disc:"", faixa:"", prio:"", status:"aberto", q:"", sort:"", group:false, prazo:"", mine:true}, fChave: "",
+  f: {disc:"", faixa:"", prio:"", status:"aberto", q:"", sort:"", group:false, prazo:"", mine:true}, fChave: "", fChaveD: "",
   interno: {}, revs: {}, resumos: {}, reunioes: {}, atas: {}, cronogramas: {}, plano: {}, planoSem: null, planoResp: "", openId: null, db: null, user: null, editing: false, creating: false
 };
 
@@ -1749,7 +1749,7 @@ function viewPainel(){
   var open=S.aps.filter(ativo);
   var esp=S.aps.filter(aguardando), rvs=S.aps.filter(emRevisao).sort(ordRev);
   var vazioPainel=!open.length&&!esp.length&&!rvs.length;
-  open=chaveFiltra(open);esp=chaveFiltra(esp);rvs=chaveFiltra(rvs);
+  open=chaveFiltra(open).filter(chaveDiscOk);esp=chaveFiltra(esp).filter(chaveDiscOk);rvs=chaveFiltra(rvs).filter(chaveDiscOk);
   if(vazioPainel) return '<section class="view"><h2>Painel geral</h2><div class="empty">Nenhum apontamento ativo. Os apontamentos aparecem aqui assim que a base for sincronizada com o Construflow.</div></section>';
   var alta=open.filter(function(a){return a.prioridade==="Alta";}).length;
   var crit=open.filter(function(a){return dias(a)>30;}).length;
@@ -1787,13 +1787,13 @@ function viewPainel(){
     '<div><b>'+crit+'</b><span>Mais de 30 dias sem movimentação</span><i>média de '+media.toFixed(0)+' dias</i></div></div>';
   if(quase)h+='<div class="band" role="status"><span>'+vhf("CAUTION")+'<b>'+quase+'</b> '+(quase===1?'apontamento vira crítico':'apontamentos viram críticos')+' (mais de 30 dias) nos próximos 7 dias.</span>'+(S.isAdmin?'<a href="#" data-quase="1">Ver '+(quase===1?'o apontamento':'os apontamentos')+'</a>':'')+'</div>';
   h+=atencaoHtml(open);
-  h+=chaveFiltroHtml();
+  h+=chaveFiltroHtml(false,null,true);
   h+='<h3>Evolução das pendências</h3>'+burnSVG(null)+
     '<h3>Por disciplina <span class="n">'+(ehMob()?'toque':'clique')+' em uma disciplina para ver os apontamentos</span></h3>'+
     '<div class="scroll dtable"><table class="mx mx2"><thead><tr><th>Disciplina</th><th>Aguardando ação</th><th class="hl">Atrasados (plano)</th><th>Alta</th><th>Até 10 d</th><th>11 a 30 d</th><th>Mais de 30 d</th><th>Mais antigo</th><th style="text-align:left">Distribuição</th></tr></thead><tbody>'+body+'</tbody></table></div>'+
     '<div class="dcards">'+cardsD+'</div>'+
     '<div class="legend"><span><i style="background:var(--ok)"></i>Até 10 dias: acompanhamento normal</span><span><i style="background:var(--warn)"></i>11 a 30 dias: cobrar retorno</span><span><i style="background:var(--crit)"></i>Mais de 30 dias: crítico</span></div>'+
-    chaveBlocoHtml(S.aps)+
+    (S.fChaveD?chaveBlocoHtml(S.aps.filter(function(a){return involves(a,S.fChaveD)||chaveDiscOk(a);}),[S.fChaveD]):chaveBlocoHtml(S.aps))+
     '<h3>Há mais tempo sem movimentação</h3>'+listHtml(top,null,"")+
     '<h3>Aguardando etapa (resolução ou conferência) <span class="n">'+esp.length+'</span></h3>'+(esp.length?'<p class="count">Por etapa: '+fasesProj().map(function(c){var r=esp.filter(function(a){var e=espera(a);return e.c===c&&e.t==="res";}).length,k=esp.filter(function(a){var e=espera(a);return e.c===c&&e.t==="conf";}).length;return (r||k)?esc(c)+': '+[r?r+' a resolver':'',k?k+' a conferir':''].filter(Boolean).join(' e '):'';}).filter(Boolean).join('; ')+'</p>'+listHtml(esp.slice().sort(ordEsp),null,""):'<div class="empty">Nenhum apontamento marcado para uma etapa futura.'+(S.isAdmin?' Para marcar, abra o apontamento e use "Editar prazo e observações".':'')+'</div>')+
     '<h3 id="b-rev-painel">Em espera para próxima revisão <span class="n">'+rvs.length+'</span></h3>'+(rvs.length?'<p class="count">Continuam pendentes, mas não entram nas demandas nem nos indicadores até a data de retorno, quando voltam sozinhos.</p>'+listHtml(rvs,null,""):'<div class="empty">Nenhum apontamento em espera.'+(S.isAdmin?' Para adiar, abra o apontamento e use "Fica para próxima revisão".':'')+'</div>');
@@ -1813,7 +1813,7 @@ function atencaoHtml(open){
   add(atr[0],"crit",atr[0]?prazoInfo(atr[0]).rel:"");add(prox[0],"warn",prox[0]?prazoInfo(prox[0]).rel:"");
   var al=alta.filter(function(a){return !usado[a.numero];})[0];add(al,"pri",al?"prioridade alta"+(atrasadoPlano(al)?" · "+prazoInfo(al).rel:""):"");
   /* Apontamentos-chave pendentes (saíram da Minha semana em 09/11): todos os ativos com chave, por prazo. */
-  var ck=S.aps.filter(function(a){return ativo(a)&&chaveDe(a).length;}).sort(byPrazo);
+  var ck=S.aps.filter(function(a){return ativo(a)&&chaveDe(a).length&&chaveOk(a)&&chaveDiscOk(a);}).sort(byPrazo);
   if(!it.length&&!ck.length)return "";
   var IC={crit:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>',warn:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',pri:'<path d="M12 4 21 19H3z"/><path d="M12 10v4M12 16.5v.5"/>',chv:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/>'};
   function li(a,k,txt,extra){var p=prazoItem(a);
@@ -1890,7 +1890,7 @@ function filtrosAtivos(){
   return l;
 }
 function limpaFiltro(k){var f=S.f;
-  if(k==="q")f.q="";else if(k==="disc"){f.disc="";f.discAll=false;}else if(k==="status")f.status="aberto";else if(k==="chave")S.fChave="";else f[k]="";}
+  if(k==="q")f.q="";else if(k==="disc"){f.disc="";f.discAll=false;}else if(k==="status")f.status="aberto";else if(k==="chave")setChave("");else f[k]="";}
 function gruposPrazoHtml(arr,hl){
   var w=semanaAt(),iniS=isoD(w.ini),fimS=isoD(w.fim),g={atras:[],semana:[],prox:[],sem:[]},pl=plano();
   arr.forEach(function(a){var p=prazoItem(a);if(!p){if(!pl&&S.metaSel[a.numero])g.semana.push(a);else g.sem.push(a);}else if(p<iniS)g.atras.push(a);else if(p<=fimS)g.semana.push(a);else g.prox.push(a);});
@@ -1966,8 +1966,8 @@ function bindView(){
   [].forEach.call(main.querySelectorAll("[data-reu-d]"),function(b){b.addEventListener("click",function(){var c=b.getAttribute("data-reu-d");REU.discs=(REU.discs.length===1&&REU.discs[0]===c)?[]:[c];render();var n=main.querySelector('[data-reu-d="'+c+'"]');if(n)n.focus();});});
   [].forEach.call(main.querySelectorAll("[data-reu-all]"),function(b){b.addEventListener("click",function(){var on=b.getAttribute("data-reu-all")==="1";REU.itA={};REU.todos=on;[].forEach.call(main.querySelectorAll("details.ri"),function(d){d.open=on;});});});
   [].forEach.call(main.querySelectorAll("details.ri[data-ri]"),function(d){d.addEventListener("toggle",function(){REU.itA[d.getAttribute("data-ri")]=d.open;});});
-  [].forEach.call(main.querySelectorAll("[data-atras]"),function(b){b.addEventListener("click",function(e){e.preventDefault();S.f.disc="";S.f.faixa="";S.f.prio="";S.f.q="";S.f.status="aberto";S.f.prazo="atrasado";S.f.sort="prazo";S.f.group=false;go("lista");});});
-  [].forEach.call(main.querySelectorAll("[data-quase]"),function(b){b.addEventListener("click",function(e){e.preventDefault();S.f.disc="";S.f.faixa="quase";S.f.prio="";S.f.q="";S.f.status="aberto";S.f.prazo="";S.f.sort="dias";S.f.group=false;go("lista");});});
+  [].forEach.call(main.querySelectorAll("[data-atras]"),function(b){b.addEventListener("click",function(e){e.preventDefault();S.f.disc=S.fChaveD;S.f.discAll=false;S.f.faixa="";S.f.prio="";S.f.q="";S.f.status="aberto";S.f.prazo="atrasado";S.f.sort="prazo";S.f.group=false;go("lista");});});
+  [].forEach.call(main.querySelectorAll("[data-quase]"),function(b){b.addEventListener("click",function(e){e.preventDefault();S.f.disc=S.fChaveD;S.f.discAll=false;S.f.faixa="quase";S.f.prio="";S.f.q="";S.f.status="aberto";S.f.prazo="";S.f.sort="dias";S.f.group=false;go("lista");});});
   [].forEach.call(main.querySelectorAll("tr[data-disc],.dcard[data-disc]"),function(tr){
     var fn=function(){S.f.disc=tr.getAttribute("data-disc");S.f.faixa="";S.f.prazo="";S.f.status="aberto";S.f.group=false;go("lista");};
     tr.addEventListener("click",fn);tr.addEventListener("keydown",function(e){if(e.key==="Enter")fn();});
@@ -1977,8 +1977,9 @@ function bindView(){
     tr.addEventListener("click",fn);tr.addEventListener("keydown",function(e){if(e.key==="Enter")fn();});
   });
   [].forEach.call(main.querySelectorAll("[data-jump]"),function(el){el.addEventListener("click",function(e){e.preventDefault();var t=document.getElementById(el.getAttribute("data-jump"));if(!t)return;if(t.tagName==="DETAILS")t.open=true;t.scrollIntoView({behavior:"smooth",block:"start"});});});
-  [].forEach.call(main.querySelectorAll("select[data-fk]"),function(el){el.addEventListener("change",function(){S.fChave=el.value;render();var n=document.getElementById("fk");if(n)n.focus();});});
-  [].forEach.call(main.querySelectorAll("[data-fk-off],[data-fk-set]"),function(b){b.addEventListener("click",function(e){e.preventDefault();S.fChave=b.getAttribute("data-fk-set")||"";render();});});
+  [].forEach.call(main.querySelectorAll("select[data-fk]"),function(el){el.addEventListener("change",function(){setChave(el.value);render();var n=document.getElementById("fk");if(n)n.focus();});});
+  [].forEach.call(main.querySelectorAll("select[data-fkd]"),function(el){el.addEventListener("change",function(){S.fChaveD=el.value;if(el.value&&!S.fChave)S.fChave="*";render();var n=document.getElementById("fkd");if(n)n.focus();});});
+  [].forEach.call(main.querySelectorAll("[data-fk-off],[data-fk-set]"),function(b){b.addEventListener("click",function(e){e.preventDefault();setChave(b.getAttribute("data-fk-set")||"");render();});});
   [].forEach.call(main.querySelectorAll("[data-chv-d]"),function(b){b.addEventListener("click",function(){S.fChave=b.getAttribute("data-chv-e");S.f.disc=b.getAttribute("data-chv-d");S.f.discAll=false;S.f.faixa="";S.f.prazo="";S.f.prio="";S.f.q="";S.f.status="aberto";S.f.group=false;go("lista");});});
   var co=document.getElementById("chooseOk");if(co)co.addEventListener("click",function(){setMyDiscs([].map.call(main.querySelectorAll(".chk2 input:checked"),function(i){return i.value;}));});
   [].forEach.call(main.querySelectorAll(".lnk"),function(b){b.addEventListener("click",function(e){e.preventDefault();openAp(b.getAttribute("data-id"));});});
@@ -2584,16 +2585,21 @@ function chaveCalc(ids,mapa){var f=(mapa&&mapa.filhas)||{},has={};(ids||[]).forE
 /* ---- Apontamentos-chave na interface: selo, filtro compartilhado S.fChave ("" = não filtra; "*" = qualquer entrega; "EP"...) e bloco do painel ---- */
 function chaveTag(a){var c=chaveDe(a);if(!c.length)return "";return '<span class="tag chave" title="Apontamento-chave: '+esc(c.map(function(e){return FN[e]||e;}).join(", "))+'">Chave · '+esc(c.join(", "))+'</span>';}
 function chaveOk(a){var f=S.fChave;if(!f)return true;var c=chaveDe(a);return f==="*"?c.length>0:c.indexOf(f)>=0;}
+/* S.fChaveD = disciplina do filtro de apontamentos-chave; só no Painel geral e sempre com S.fChave ligado. Critério: disciplina pendente (proxEf), o mesmo do filtro da lista. */
+function setChave(v){S.fChave=v;if(!v)S.fChaveD="";}
+function chaveDiscOk(a){return !S.fChaveD||(isOpen(a)&&proxEf(a).indexOf(S.fChaveD)>=0);}
+function chaveDiscs(){var h={};if(S.fChaveD)h[S.fChaveD]=1;S.aps.forEach(function(a){if(isOpen(a)&&chaveDe(a).length)proxEf(a).forEach(function(c){h[c]=1;});});return Object.keys(h).sort();}
 function chaveFiltra(arr){return S.fChave?arr.filter(chaveOk):arr;}
 function chaveFiltraR(r){if(S.fChave)Object.keys(r).forEach(function(k){if(Array.isArray(r[k]))r[k]=chaveFiltra(r[k]);});return r;}
 function chaveEntregas(){var h={};S.aps.forEach(function(a){chaveDe(a).forEach(function(e){h[e]=1;});});return ENTREGAS_CHAVE.filter(function(e){return h[e]||S.fChave===e;});}
-function chaveAvisoHtml(n){return '<span class="msg" role="status">Mostrando só apontamentos-chave'+(S.fChave==="*"?'':' de '+esc(S.fChave))+' ('+n+'). <button type="button" class="btn ghost" data-fk-off="1">Mostrar todos</button></span>';}
-function chaveFiltroHtml(inline,n){
+function chaveAvisoHtml(n){return '<span class="msg" role="status">Mostrando só apontamentos-chave'+(S.fChave==="*"?'':' de '+esc(S.fChave))+(S.fChaveD?' pendentes de '+esc(S.fChaveD):'')+' ('+n+'). <button type="button" class="btn ghost" data-fk-off="1">Mostrar todos</button></span>';}
+function chaveFiltroHtml(inline,n,comDisc){
   var op=[["","Não filtrar"],["*","Todas as entregas"]].concat(chaveEntregas().map(function(e){return [e,e+" · "+(FN[e]||e)];}));
   var vazio=!S.aps.some(function(a){return chaveDe(a).length;});
   var sl='<label>Apontamentos-chave<select id="fk" data-fk>'+op.map(function(o){return '<option value="'+esc(o[0])+'"'+(o[0]===S.fChave?' selected':'')+'>'+esc(o[1])+'</option>';}).join("")+'</select></label>';
+  if(comDisc)sl+='<label>Disciplina<select id="fkd" data-fkd aria-label="Disciplina pendente nos apontamentos-chave">'+[["","Todas"]].concat(chaveDiscs().map(function(c){return [c,c+(DMAP[c]?" · "+DMAP[c].n:"")];})).map(function(o){return '<option value="'+esc(o[0])+'"'+(o[0]===S.fChaveD?' selected':'')+'>'+esc(o[1])+'</option>';}).join("")+'</select></label>';
   if(inline)return sl+(S.fChave?'<button type="button" class="btn ghost" data-fk-off="1" style="align-self:flex-end">Mostrar todos</button>':'');
-  return '<div class="filters fkbar">'+sl+(S.fChave?(vazio?'<span class="msg" role="status">Nenhum apontamento-chave marcado na Construflow. <button type="button" class="btn ghost" data-fk-off="1">Mostrar todos</button></span>':chaveAvisoHtml(n==null?S.aps.filter(chaveOk).length:n)):'')+'</div>';
+  return '<div class="filters fkbar">'+sl+(S.fChave?(vazio?'<span class="msg" role="status">Nenhum apontamento-chave marcado na Construflow. <button type="button" class="btn ghost" data-fk-off="1">Mostrar todos</button></span>':chaveAvisoHtml(n==null?S.aps.filter(function(a){return chaveOk(a)&&(!comDisc||chaveDiscOk(a));}).length:n)):'')+'</div>';
 }
 /* Minha semana: destaque compacto (complementar) quando há chave pendente; com filtro ligado, mostra a barra de aviso */
 function chaveFaixaHtml(ck,n){
